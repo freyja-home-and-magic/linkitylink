@@ -1,8 +1,7 @@
 use tauri::{plugin::PluginApi, AppHandle, Runtime};
 
-// Desktop (and, if either app ever ships one, Android) stub — App Groups
-// have no equivalent outside iOS, so this just resolves to "nothing shared
-// yet" rather than failing to compile or erroring at runtime.
+// Desktop stub — nothing shared between apps on desktop, so this resolves to
+// "nothing shared yet" rather than failing to compile or erroring at runtime.
 pub struct AppGroup<R: Runtime>(AppHandle<R>);
 
 impl<R: Runtime> AppGroup<R> {

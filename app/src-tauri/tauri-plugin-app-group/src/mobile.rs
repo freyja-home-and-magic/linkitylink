@@ -4,6 +4,7 @@ use tauri::{
     AppHandle, Runtime,
 };
 
+#[cfg(target_os = "ios")]
 tauri::ios_plugin_binding!(init_plugin_app_group);
 
 #[derive(Serialize)]
@@ -48,6 +49,9 @@ pub fn init<R: Runtime, C: serde::de::DeserializeOwned>(
     _app: &AppHandle<R>,
     api: PluginApi<R, C>,
 ) -> Result<AppGroup<R>, Box<dyn std::error::Error>> {
+    #[cfg(target_os = "ios")]
     let handle = api.register_ios_plugin(init_plugin_app_group)?;
+    #[cfg(target_os = "android")]
+    let handle = api.register_android_plugin("club.home.front.appgroup", "AppGroupPlugin")?;
     Ok(AppGroup(handle))
 }

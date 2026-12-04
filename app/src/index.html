@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <title>Linkitylink</title>
+    <title>linkitylink</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,20 +23,20 @@
             <div class="cards-grid" id="cards-grid"></div>
 
             <section class="referral-section">
-                <p class="referral-label">Invite friends to Linkitylink</p>
+                <p class="referral-label">Invite friends to linkitylink</p>
                 <!-- The referral program (referral_status in lib.rs). Until it's
                      switched on, only the share button shows, as before. -->
                 <div class="referral-earn" id="referral-cta" hidden>
-                    <p class="referral-earn-title">Get paid for sharing Linkitylink</p>
-                    <p class="hint">Each month, half of what Linkitylink earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each. Set up payouts in GetPayed to join, then come back here for your invite.</p>
-                    <button type="button" class="btn btn-primary" id="referral-connect-btn">Set Up Payouts in GetPayed</button>
+                    <p class="referral-earn-title">Get paid for sharing linkitylink</p>
+                    <p class="hint">Each month, half of what linkitylink earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each. Set up payouts in getpayed to join, then come back here for your invite.</p>
+                    <button type="button" class="btn btn-primary" id="referral-connect-btn">Set Up Payouts in getpayed</button>
                 </div>
                 <div class="referral-earn" id="referral-earning" hidden>
                     <p class="referral-earn-title">You earn when friends tap your invite</p>
-                    <p class="hint">Each month, half of what Linkitylink earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each, paid to the Stripe account you set up in GetPayed. Taps on the "Make your own" button under your cards count too.</p>
+                    <p class="hint">Each month, half of what linkitylink earns is shared with the people whose invites and cards send friends to the App Store, up to $50 each, paid to the Stripe account you set up in getpayed. Taps on the "Make your own" button under your cards count too.</p>
                     <p class="referral-stats" id="referral-stats"></p>
                 </div>
-                <button type="button" class="btn btn-secondary" id="referral-share-btn">Share Linkitylink</button>
+                <button type="button" class="btn btn-secondary" id="referral-share-btn">Share linkitylink</button>
             </section>
 
             <!-- The in-app data deletion App Store Review Guideline 5.1.1(v)
@@ -56,7 +56,7 @@
             </header>
 
             <form id="card-form">
-                <button type="button" class="btn btn-secondary" id="import-bizbuz-btn">Import from BizBuz</button>
+                <button type="button" class="btn btn-secondary" id="import-bizbuz-btn">Import from bizbuz</button>
 
                 <div class="avatar avatar-editable" id="photo-preview"></div>
                 <button type="button" class="btn btn-secondary" id="choose-photo-btn">Choose Photo</button>
@@ -71,7 +71,7 @@
                 <p class="section-label">Socials</p>
                 <div class="socials-grid" id="socials-grid"></div>
 
-                <!-- Tips: shown once GetPayed has payouts ready (tips_available),
+                <!-- Tips: shown once getpayed has payouts ready (tips_available),
                      or when this card already has tips set. The published card
                      links its tip buttons to eumachia's tip page. -->
                 <div class="tips-section" id="tips-section" hidden>
@@ -80,7 +80,7 @@
                         <input type="checkbox" id="tip-usd">
                         <span>
                             Accept tips in USD
-                            <small id="tip-usd-hint">Visitors pay by card and it goes to the Stripe account you set up in GetPayed.</small>
+                            <small id="tip-usd-hint">Visitors pay by card and it goes to the Stripe account you set up in getpayed.</small>
                         </span>
                     </label>
                 </div>
@@ -124,8 +124,8 @@
                 </div>
                 <button type="button" class="btn btn-primary" id="share-btn">Share</button>
 
-                <!-- App Group sharing — the one card sibling apps (BizBuz's
-                     "Import from Linkitylink") can read. Explicitly chosen
+                <!-- App Group sharing — the one card sibling apps (bizbuz's
+                     "Import from linkitylink") can read. Explicitly chosen
                      here rather than synced automatically on save, since the
                      App Group only has room for one card. -->
                 <div class="app-group-share">
@@ -141,7 +141,7 @@
             <div class="view-scroll">
                 <header class="view-header">
                     <h1>Shared Profile</h1>
-                    <p class="subtitle">Synced across BizBuz, Linkitylink, and other apps in this group.</p>
+                    <p class="subtitle">Synced across bizbuz, linkitylink, and other apps in this group.</p>
                 </header>
 
                 <form id="canonical-profile-form">
@@ -202,7 +202,7 @@
         <div id="community-rules" class="modal" hidden>
             <div class="modal-panel community-rules-panel" role="dialog" aria-modal="true" aria-labelledby="community-rules-title">
                 <h2 id="community-rules-title">Community Rules</h2>
-                <p>Linkitylink has zero tolerance for objectionable content or abusive users. Don’t post anything illegal, hateful, harassing, sexually explicit, deceptive, or harmful, and don’t use your page to scam, impersonate, or spread malware.</p>
+                <p>linkitylink has zero tolerance for objectionable content or abusive users. Don’t post anything illegal, hateful, harassing, sexually explicit, deceptive, or harmful, and don’t use your page to scam, impersonate, or spread malware.</p>
                 <p>We may remove content or close accounts that break these rules, without a refund. To report a page, email <a href="mailto:support@homeventory.club" id="community-rules-email">support@homeventory.club</a>. We review reports within 24 hours.</p>
                 <button type="button" class="btn btn-primary" id="community-rules-agree-btn">I Agree</button>
             </div>

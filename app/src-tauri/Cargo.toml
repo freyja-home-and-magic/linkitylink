@@ -1,6 +1,6 @@
 [package]
 name = "linkitylink"
-version = "0.2.4"
+version = "0.2.5"
 description = "Linkitylink — one link card, shared anywhere"
 authors = ["Freyja - Love and Magic"]
 edition = "2021"

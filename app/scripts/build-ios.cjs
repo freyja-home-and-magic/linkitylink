@@ -179,7 +179,7 @@ fs.writeFileSync(entitlementsPath, `<?xml version="1.0" encoding="UTF-8"?>
 console.log('    Patched App Group and keychain group entitlements (club.home.front)');
 
 // ── 4. Build IPA ───────────────────────────────────────────────────────────────
-console.log('\n==> Building Linkitylink IPA...');
+console.log('\n==> Building linkitylink IPA...');
 const conf = JSON.parse(fs.readFileSync(path.join(ROOT, 'src-tauri', 'tauri.conf.json'), 'utf8'));
 const ipaName = `${conf.productName}.ipa`;
 const buildArm64 = path.join(genApple, 'build', 'arm64');

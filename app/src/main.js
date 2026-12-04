@@ -72,18 +72,18 @@ let pendingLinks = []; // working NON-social link-entry array while the edit for
 let pendingSocials = {}; // slug -> username, staged from the socials grid; extracted from card.links on load, merged back on save
 let expandedSocial = null; // slug of the currently-open disclosure, or null
 let deleteArmed = false;
-// Whether GetPayed has payouts ready (tips_available in Rust). Refreshed on
+// Whether getpayed has payouts ready (tips_available in Rust). Refreshed on
 // launch and whenever the app comes back to the foreground, since that's
-// when someone returns from setting up GetPayed.
+// when someone returns from setting up getpayed.
 let tipsAvailable = false;
 let deleteArmedTimeout = null;
-// Id of the card currently in the App Group (the one BizBuz imports), or
+// Id of the card currently in the App Group (the one bizbuz imports), or
 // null if nothing is shared. Mirrors get_shared_card_id in Rust — kept in
 // memory so the cards grid and card view can both show it without a round
 // trip on every render.
 let sharedCardId = null;
 
-// Socials icon grid — same 8 platforms as BizBuz. SVG paths from Simple
+// Socials icon grid — same 8 platforms as bizbuz. SVG paths from Simple
 // Icons (via the PLATFORMS array below). Codeberg uses a letter monogram
 // since it's not in Simple Icons. Users tap an icon, enter their handle,
 // and the entry is upserted into the card's link list (with the platform's
@@ -492,7 +492,7 @@ urlImportCancelBtn.addEventListener('click', () => {
 importBizbuzBtn.addEventListener('click', async () => {
     if (pendingLinks.length >= MAX_LINKS) return;
     importBizbuzBtn.disabled = true;
-    setStatus('Checking for a shared BizBuz profile…');
+    setStatus('Checking for a shared bizbuz profile…');
     try {
         const result = await core.invoke('import_from_bizbuz');
         const nameEl = document.getElementById('field-name');
@@ -535,9 +535,9 @@ importBizbuzBtn.addEventListener('click', async () => {
 
         const notes = [];
         const total = toAdd.length + socialsAdded;
-        if (total) notes.push(`Imported ${total} item${total === 1 ? '' : 's'} from BizBuz`);
+        if (total) notes.push(`Imported ${total} item${total === 1 ? '' : 's'} from bizbuz`);
         if (result.skippedFields.length) notes.push(`${result.skippedFields.length} field${result.skippedFields.length === 1 ? '' : 's'} couldn't be imported (${result.skippedFields.join(', ')}: no equivalent here)`);
-        setStatus(notes.length ? notes.join('; ') : 'Nothing new to import from BizBuz.');
+        setStatus(notes.length ? notes.join('; ') : 'Nothing new to import from bizbuz.');
     } catch (err) {
         setStatus(`${err}`); // Rust already returns a complete, user-facing sentence
     } finally {
@@ -575,8 +575,8 @@ function tipsFromForm() {
     return tipUsdInput.checked ? { usd: true } : undefined;
 }
 
-// The section appears once GetPayed is ready, and stays visible on a card
-// that already has tips so they can be turned off again. Without GetPayed,
+// The section appears once getpayed is ready, and stays visible on a card
+// that already has tips so they can be turned off again. Without getpayed,
 // USD can't be switched on: a card tip with nowhere to pay out would charge
 // the visitor and pay the owner nothing.
 function renderTipsSection(source) {
@@ -585,8 +585,8 @@ function renderTipsSection(source) {
     tipUsdInput.checked = !!tips?.usd && tipsAvailable;
     tipUsdInput.disabled = !tipsAvailable;
     tipUsdHint.textContent = tipsAvailable
-        ? 'Visitors pay by card and it goes to the Stripe account you set up in GetPayed.'
-        : 'Finish setting up payouts in GetPayed to take card tips.';
+        ? 'Visitors pay by card and it goes to the Stripe account you set up in getpayed.'
+        : 'Finish setting up payouts in getpayed to take card tips.';
 }
 
 function renderCardTips(c) {
@@ -948,8 +948,8 @@ function backgroundPublishAllCards() {
 
 // ── App Group sharing ────────────────────────────────────────────────────────
 //
-// The App Group holds one Linkitylink card, which is what BizBuz's "Import
-// from Linkitylink" reads. Which card that is, is the user's explicit
+// The App Group holds one linkitylink card, which is what bizbuz's "Import
+// from linkitylink" reads. Which card that is, is the user's explicit
 // choice — sharing only ever happens on a button tap, and the card list
 // badges whichever card is currently shared so the choice stays visible.
 
@@ -971,7 +971,7 @@ function renderShareState(c) {
     } else if (sharedCardId) {
         shareAppGroupHint.textContent = 'Another card is shared right now. This will replace it.';
     } else {
-        shareAppGroupHint.textContent = 'Let BizBuz and your other apps import this card.';
+        shareAppGroupHint.textContent = 'Let bizbuz and your other apps import this card.';
     }
 }
 
@@ -983,7 +983,7 @@ shareAppGroupBtn.addEventListener('click', async () => {
         sharedCardId = activeCard.id;
         renderShareState(activeCard);
         renderCardsGrid();
-        setStatus('Shared. BizBuz can now import this card.');
+        setStatus('Shared. bizbuz can now import this card.');
     } catch (err) {
         setStatus(`Couldn't share: ${err}`);
     } finally {
@@ -1242,11 +1242,11 @@ referralShareBtn.addEventListener('click', async () => {
 // ── Referral program ─────────────────────────────────────────────────────────
 //
 // Once switched on (see referral_status in lib.rs), people who have set up
-// payouts in GetPayed share in Linkitylink's monthly earnings by how often their
+// payouts in getpayed share in linkitylink's monthly earnings by how often their
 // invite is tapped. Until they've connected, the share button gives way to
 // a prompt to do that; afterwards it comes back with this month's taps and
 // what has been paid. Re-checked whenever the app comes back to the front,
-// so returning from GetPayed shows the invite straight away.
+// so returning from getpayed shows the invite straight away.
 const referralCta = document.getElementById('referral-cta');
 const referralEarning = document.getElementById('referral-earning');
 const referralStats = document.getElementById('referral-stats');
@@ -1297,12 +1297,12 @@ referralConnectBtn.addEventListener('click', async () => {
     try {
         await core.invoke('plugin:shell|open', { path: getpayedUrl });
     } catch (err) {
-        setStatus(`Couldn't open GetPayed: ${err}`);
+        setStatus(`Couldn't open getpayed: ${err}`);
     }
 });
 
 // The payment pool: registers this phone's HomeFront identity (shared by
-// every HomeFront app) and, once GetPayed is connected, where its earnings
+// every HomeFront app) and, once getpayed is connected, where its earnings
 // go. Quiet on failure; the next launch tries again.
 function joinPool() {
     core.invoke('join_pool').catch(() => {});
@@ -1514,7 +1514,7 @@ profileChoosePhotoBtn.addEventListener('click', async () => {
 // per-slug wins; never overwrites a field already present in the profile.
 profilePullBtn.addEventListener('click', () => {
     if (cards.length === 0) {
-        setStatus('No Linkitylink cards saved yet.');
+        setStatus('No linkitylink cards saved yet.');
         return;
     }
     const existingSlugs = new Set(pendingProfileFields.map((f) => f.slug));

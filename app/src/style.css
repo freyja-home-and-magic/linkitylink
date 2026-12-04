@@ -367,7 +367,7 @@ textarea {
     text-align: center;
     box-shadow: 0 0 40px rgba(46, 94, 78, 0.1);
     /* Generous clearance so the card's own bottom buttons never sit behind
-       the fixed profile/back nav row below — same fix as BizBuz's .card. */
+       the fixed profile/back nav row below — same fix as bizbuz's .card. */
     margin-bottom: 100px;
 }
 
@@ -459,7 +459,7 @@ textarea {
     white-space: nowrap;
 }
 
-/* Marks the one card currently in the App Group (what BizBuz imports).
+/* Marks the one card currently in the App Group (what bizbuz imports).
    Sits inside the tile's flex column, under the name. */
 .card-tile-badge {
     /* Tucked under the edit label: the disc's arc runs behind the bottom
@@ -693,7 +693,7 @@ textarea {
    since an #id selector otherwise outranks the browser's own
    `[hidden]{display:none}` rule.
 
-   #edit-view intentionally uses BizBuz's simpler pattern instead: Save
+   #edit-view intentionally uses bizbuz's simpler pattern instead: Save
    scrolls with the form content and the fixed Profile button stays clear
    of it thanks to #app's own padding-bottom. That keeps Save and Profile
    from stacking on top of each other. */

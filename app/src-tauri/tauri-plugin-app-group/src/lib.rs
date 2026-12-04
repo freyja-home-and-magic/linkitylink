@@ -3,20 +3,21 @@ use tauri::{
     Manager, Runtime,
 };
 
-#[cfg(target_os = "ios")]
+#[cfg(any(target_os = "ios", target_os = "android"))]
 mod mobile;
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 mod desktop;
 
-#[cfg(target_os = "ios")]
+#[cfg(any(target_os = "ios", target_os = "android"))]
 use mobile::AppGroup;
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 use desktop::AppGroup;
 
-/// Reads/writes one JSON-string value under `key` in the
-/// `group.club.home.front` App Group, shared between BizBuz and Linkitylink.
-/// (The suite name lives in ios/Sources/AppGroupPlugin.swift and must match
-/// the entitlement build-ios.cjs patches in.)
+/// Reads/writes one JSON-string value under `key`, shared across the HomeFront
+/// apps: the `group.club.home.front` App Group on iOS (suite name in
+/// ios/Sources/AppGroupPlugin.swift, entitlement patched in by build-ios.cjs),
+/// and on Android a copy per app kept in step through a provider that checks
+/// each caller's signing certificate (android/src/main/java/AppGroupStore.kt).
 #[tauri::command]
 async fn write_value<R: Runtime>(app: tauri::AppHandle<R>, key: String, value: String) -> Result<(), String> {
     app.state::<AppGroup<R>>().write_value(key, value)
@@ -41,9 +42,9 @@ pub fn init<R: Runtime>() -> TauriPlugin<R> {
     Builder::new("app-group")
         .invoke_handler(tauri::generate_handler![write_value, read_value])
         .setup(|app, api| {
-            #[cfg(target_os = "ios")]
+            #[cfg(any(target_os = "ios", target_os = "android"))]
             let app_group = mobile::init(app, api)?;
-            #[cfg(not(target_os = "ios"))]
+            #[cfg(not(any(target_os = "ios", target_os = "android")))]
             let app_group = desktop::init(app, api)?;
             app.manage(app_group);
             Ok(())

@@ -16,7 +16,7 @@
 // The one thing `tauri ios dev` does NOT do for us is the App Group
 // entitlement. scripts/build-ios.cjs writes it on every release build because
 // `tauri ios init` regenerates the file empty; without it the Canonical
-// Profile, "Import from ..." between the sibling apps, and GetPayed's
+// Profile, "Import from ..." between the sibling apps, and getpayed's
 // stripeConnected handoff to idothis are all dead. So this patches the same
 // file before handing over to the dev server.
 //

@@ -1,9 +1,10 @@
 # Linkitylink - Development Documentation
 
-## Payments are USD only
+## Payments are USD, plus INR through UPI for India
 
-Every payment, tip and payout is in USD, through Stripe via addie. Do not add
-other currencies or payment rails (crypto included).
+Every payment, tip and payout is in USD, through Stripe via addie, with one
+exception: buyers in India may pay in INR through UPI (decided 2026-12-03).
+Do not add other currencies or payment rails (crypto included).
 
 ## Overview
 

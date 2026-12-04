@@ -47,7 +47,7 @@ const BDO_HASH: &str = "linkitylink-card";
 // soft mint instead, which is in the same HomeVentory palette.
 //
 // PALETTE_* is also sent to savage on publish (see publish_card), which themes
-// the page chrome around the card. Without it savage falls back to BizBuz's
+// the page chrome around the card. Without it savage falls back to bizbuz's
 // old colours for every app it serves.
 const PALETTE_BG: &str = "#1a1a1a";        // app dark-mode ground
 const PALETTE_GREEN: &str = "#2E5E4E";     // deep evergreen
@@ -79,7 +79,7 @@ const IMPORT_SCRAPE_CAP: usize = 40;
 // Categories used to live here (per-app copy of idothis's taxonomy) and
 // drove a Food & Drink cross-promo prompt for letemcook. Both have moved
 // to the shared Canonical Profile — idothis is now the sole owner of the
-// category taxonomy, and Linkitylink no longer has a `category` field on
+// category taxonomy, and linkitylink no longer has a `category` field on
 // its cards.
 
 // ── Data types ───────────────────────────────────────────────────────────────
@@ -122,11 +122,11 @@ pub struct LinkCard {
 }
 
 /// A card's tip options, as the owner chose them in the editor. What actually
-/// gets published is decided in `tip_jar`: USD also needs GetPayed connected.
+/// gets published is decided in `tip_jar`: USD also needs getpayed connected.
 #[derive(Debug, Serialize, Deserialize, Clone, Default, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct CardTips {
-    /// Card payments through GetPayed (Stripe via addie, paid out to the
+    /// Card payments through getpayed (Stripe via addie, paid out to the
     /// owner's connected account).
     #[serde(default)]
     pub usd: bool,
@@ -558,14 +558,14 @@ fn readable_icon_fill(hex: &str) -> &'static str {
 /// a loop over a variable-length list instead of a fixed set of fields.
 // ── Tips ─────────────────────────────────────────────────────────────────────
 //
-// A card can offer tips in USD (through GetPayed). The published card is a
+// A card can offer tips in USD (through getpayed). The published card is a
 // script-free SVG on savage, so it can't ask for an amount: its tip button
 // links to eumachia's /tip/:uuid page, carrying the card's own pre-signed
 // read credentials (the same ones in its savage URL). eumachia reads the
 // card's `tipJar` with them, asks for an amount, mints a one-off invoice and
 // sends the visitor to its pay page. See eumachia/src/server/node/src/tips/tips.js.
 
-/// Whether the user can take USD tips: GetPayed reports Stripe payout-ready
+/// Whether the user can take USD tips: getpayed reports Stripe payout-ready
 /// AND has shared where payouts go. Either alone isn't enough — a key with
 /// unfinished onboarding takes the payer's money and pays out nothing.
 async fn getpayed_ready_destination(app: &tauri::AppHandle) -> Option<PayoutDestination> {
@@ -585,7 +585,7 @@ async fn tips_available(app: tauri::AppHandle) -> bool {
 }
 
 /// What a card publishes as its `tipJar`, or None if it offers nothing.
-/// USD is dropped silently if GetPayed isn't ready, so a card never offers
+/// USD is dropped silently if getpayed isn't ready, so a card never offers
 /// a tip that would charge the visitor and pay its owner nothing.
 fn tip_jar(tips: Option<&CardTips>, usd_destination: Option<&PayoutDestination>) -> Option<serde_json::Value> {
     let tips = tips?;
@@ -1057,7 +1057,7 @@ async fn delete_card(app: tauri::AppHandle, id: String) -> Result<(), String> {
     }
 
     // If this was the card shared with sibling apps, stop sharing it —
-    // otherwise BizBuz keeps importing a card that no longer exists here,
+    // otherwise bizbuz keeps importing a card that no longer exists here,
     // and the card list's "Shared" badge has nothing left to point at.
     if get_shared_card_id(app.clone()).await? == Some(id) {
         clear_shared_card(&app)?;
@@ -1154,7 +1154,7 @@ async fn card_record(
     }
 
     // Themes savage's page chrome — the ground behind the card and the button
-    // — to match the card. Without this savage falls back to BizBuz's old
+    // — to match the card. Without this savage falls back to bizbuz's old
     // colours and the card sits on a near-black page with a bright green
     // button. savage accepts only literal hex and ignores anything else,
     // since these land in a style attribute on a script-free page.
@@ -1170,7 +1170,7 @@ async fn card_record(
     // savage's page for this card carries a "make your own" button that goes
     // through its tap counter. Taps on it count toward the owner's referral
     // share, the same as taps on their invite card, but only once the
-    // program is live and they've set up payouts in GetPayed. Cards are
+    // program is live and they've set up payouts in getpayed. Cards are
     // republished on every launch, so connecting later reaches them all.
     if REFERRALS_LIVE {
         if let Some(destination) = shared_payout_destination(app).await {
@@ -1247,11 +1247,11 @@ fn is_short_link(url: &str) -> bool {
 // live webpage by savage. One referral identity per app install (not per
 // card), reusing the same per-key BDO identity mechanism as cards
 // (`load_or_create_bdo_sessionless`) under the fixed key "referral" rather
-// than a card id. Mirrors BizBuz's own referral-link feature exactly.
+// than a card id. Mirrors bizbuz's own referral-link feature exactly.
 //
 // savage's sanitizer strips <script>/javascript:/data: content from the svg,
 // so an automatic redirect to the App Store can't survive being embedded in
-// the svg — instead the svg just has a plain "Get Linkitylink" button, a
+// the svg — instead the svg just has a plain "Get linkitylink" button, a
 // real <a href> to the App Store.
 
 const REFERRAL_HASH: &str = "linkitylink-referral";
@@ -1277,8 +1277,8 @@ const REFERRAL_DESIGN: u32 = 2 + REFERRALS_LIVE as u32;
 /// The HomeFront referral program: each month, half of what this app earns
 /// is shared with the people whose invite cards get tapped, up to $50 each
 /// (savage counts the taps and its referral-payouts script pays them). It
-/// pays out through the Stripe account people connect in GetPayed, so it
-/// stays off until GetPayed is on the App Store: put its listing here to
+/// pays out through the Stripe account people connect in getpayed, so it
+/// stays off until getpayed is on the App Store: put its listing here to
 /// switch the program on. That also bumps REFERRAL_DESIGN, so every invite
 /// card already shared is rewritten to route its button through the counter.
 const GETPAYED_APP_STORE_URL: Option<&str> = Some("https://apps.apple.com/app/id6808066148");
@@ -1391,7 +1391,7 @@ fn write_referral_links(app: &tauri::AppHandle, links: &HashMap<String, Referral
 }
 
 /// Renders the referral SVG: two interlocking link ovals (echoing the app's
-/// own "linked pages" idea), a tagline, and a "Get Linkitylink" button
+/// own "linked pages" idea), a tagline, and a "Get linkitylink" button
 /// linking to the App Store.
 fn render_referral_svg(app_store_url: &str) -> String {
     const WIDTH: u32 = 400;
@@ -1410,10 +1410,10 @@ fn render_referral_svg(app_store_url: &str) -> String {
 <rect x="0" y="0" width="{WIDTH}" height="{HEIGHT}" fill="{BG}"/>
 <rect x="{}" y="90" width="90" height="50" rx="25" fill="none" stroke="url(#markGradient)" stroke-width="10"/>
 <rect x="{}" y="115" width="90" height="50" rx="25" fill="none" stroke="url(#markGradient)" stroke-width="10"/>
-<text x="{cx}" y="210" font-family="sans-serif" font-size="30" font-weight="bold" fill="url(#markGradient)" text-anchor="middle">Linkitylink</text>
+<text x="{cx}" y="210" font-family="sans-serif" font-size="30" font-weight="bold" fill="url(#markGradient)" text-anchor="middle">linkitylink</text>
 <text x="{cx}" y="240" font-family="sans-serif" font-size="14" fill="rgba({PALETTE_INK_RGB},0.7)" text-anchor="middle">All your links, one shareable page.</text>
 <text x="{cx}" y="270" font-family="sans-serif" font-size="14" fill="{PURPLE}" text-anchor="middle">You've been invited to try it out.</text>
-<a href="{}"><rect x="{}" y="{button_y}" width="260" height="56" rx="16" fill="{GREEN}"/><text x="{cx}" y="{}" font-family="sans-serif" font-size="18" font-weight="bold" fill="{PALETTE_ON_GREEN}" text-anchor="middle">Get Linkitylink</text></a>
+<a href="{}"><rect x="{}" y="{button_y}" width="260" height="56" rx="16" fill="{GREEN}"/><text x="{cx}" y="{}" font-family="sans-serif" font-size="18" font-weight="bold" fill="{PALETTE_ON_GREEN}" text-anchor="middle">Get linkitylink</text></a>
 {footer}</svg>"#,
         cx - 110,
         cx + 20,
@@ -1431,11 +1431,11 @@ fn render_referral_svg(app_store_url: &str) -> String {
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 struct ReferralStatus {
-    /// The program is switched on (GetPayed is on the App Store).
+    /// The program is switched on (getpayed is on the App Store).
     live: bool,
-    /// Payouts are set up in GetPayed, so this install can earn.
+    /// Payouts are set up in getpayed, so this install can earn.
     connected: bool,
-    /// GetPayed's App Store listing, for the "set up payouts" button.
+    /// getpayed's App Store listing, for the "set up payouts" button.
     getpayed_url: Option<String>,
     /// savage's taps-and-payouts endpoint for this install's invite card,
     /// once it has one. Fetched by the page itself.
@@ -1443,7 +1443,7 @@ struct ReferralStatus {
 }
 
 /// What the share screen should show: an invitation to connect payouts in
-/// GetPayed, or the invite link with what it has earned.
+/// getpayed, or the invite link with what it has earned.
 #[tauri::command]
 async fn referral_status(app: tauri::AppHandle) -> ReferralStatus {
     let connected = shared_payout_destination(&app).await.is_some();
@@ -1587,7 +1587,7 @@ async fn import_links(url: String) -> Result<Vec<LinkEntry>, String> {
 // install and nothing the user published is left readable.
 //
 // Deliberately does NOT touch the App-Group-shared canonical profile
-// (`canonical.profile`) — that record is owned jointly with BizBuz and the
+// (`canonical.profile`) — that record is owned jointly with bizbuz and the
 // other sibling apps, and wiping it here would silently reset those too. The
 // `linkitylink.card` handoff key IS cleared, since that's this app's own.
 #[tauri::command]
@@ -1634,7 +1634,7 @@ async fn reset_all_data(app: tauri::AppHandle) -> Result<(), String> {
         }
     }
 
-    // This app's own handoff key, so BizBuz stops importing a card that's gone.
+    // This app's own handoff key, so bizbuz stops importing a card that's gone.
     clear_shared_card(&app)?;
 
     Ok(())
@@ -1683,7 +1683,7 @@ async fn post_to_pool(route: &str, body: &serde_json::Value) -> Result<serde_jso
 
 /// Joins the pool on this base: savage passes our signed Fount create
 /// request on to Fount, which is how it learns which uuid is ours. Brings
-/// the payout destination GetPayed shared, if any, signed by the identity
+/// the payout destination getpayed shared, if any, signed by the identity
 /// so nobody else can set it. Runs on every launch and return to the app:
 /// it's idempotent, and it's how a newly connected payout reaches the pool.
 #[tauri::command]
@@ -1770,9 +1770,9 @@ fn accept_community_rules(app: tauri::AppHandle) -> Result<(), String> {
 
 // ── App Group sharing ───────────────────────────────────────────────────────
 //
-// The App Group holds exactly ONE Linkitylink card, under the fixed key
-// `linkitylink.card` — that's the single record BizBuz's "Import from
-// Linkitylink" reads. So `card_id` here picks which of the user's local
+// The App Group holds exactly ONE linkitylink card, under the fixed key
+// `linkitylink.card` — that's the single record bizbuz's "Import from
+// linkitylink" reads. So `card_id` here picks which of the user's local
 // cards to expose, and every call replaces whatever was shared before.
 //
 // This is deliberately a user action (a button on the card view), not an
@@ -1820,7 +1820,7 @@ fn clear_shared_card(app: &tauri::AppHandle) -> Result<(), String> {
     tauri_plugin_app_group::write_value_sync(app, SHARED_CARD_KEY, "")
 }
 
-/// Permissive mirror of BizBuz's `Profile`/`Social` — every field
+/// Permissive mirror of bizbuz's `Profile`/`Social` — every field
 /// optional/defaulted so a version skew between the two apps (one ahead of
 /// the other on a given phone) never breaks deserialization here.
 #[derive(Debug, Deserialize, Default)]
@@ -1859,10 +1859,10 @@ pub struct ImportFromBizbuzResult {
 #[tauri::command]
 async fn import_from_bizbuz(app: tauri::AppHandle) -> Result<ImportFromBizbuzResult, String> {
     let raw = tauri_plugin_app_group::read_value_sync(&app, "bizbuz.profile")?.ok_or_else(|| {
-        "BizBuz hasn't shared anything yet. Open BizBuz and tap \u{201c}Share to App Group\u{201d} first.".to_string()
+        "bizbuz hasn't shared anything yet. Open bizbuz and tap \u{201c}Share to App Group\u{201d} first.".to_string()
     })?;
     let profile: BizbuzProfileMirror =
-        serde_json::from_str(&raw).map_err(|e| format!("Couldn't read BizBuz's shared profile: {e}"))?;
+        serde_json::from_str(&raw).map_err(|e| format!("Couldn't read bizbuz's shared profile: {e}"))?;
 
     let mut links = Vec::new();
     if let Some(site) = profile.website.filter(|s| !s.is_empty()) {
@@ -2274,7 +2274,7 @@ mod referral_program_tests {
 
     #[test]
     fn button_goes_through_the_tap_counter_now_the_program_is_live() {
-        assert!(REFERRALS_LIVE, "GetPayed is listed, so the program is on");
+        assert!(REFERRALS_LIVE, "getpayed is listed, so the program is on");
         assert_eq!(
             referral_button_href(SHARE, "abc-123"),
             "https://prod.8as.world/savage/r/abc-123?timestamp=1&hash=x-referral&signature=ff"
